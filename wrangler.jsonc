@@ -1,0 +1,18 @@
+{
+  "name": "brightstudio-api-demo",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-03-18",
+  "kv_namespaces": [
+    {
+      "binding": "flipbooks",
+      "id": "8e6ee4b88c2945b989848a636e85e478"
+    }
+  ],
+  "triggers": {
+    "crons": ["0 * * * *"]
+  },
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  }
+}
