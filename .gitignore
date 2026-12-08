@@ -25,3 +25,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Local only: Wrangler dev state, TS build cache, Claude settings
+.wrangler/
+*.tsbuildinfo
+.claude/
