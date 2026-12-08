@@ -51,3 +51,24 @@ export const CLIENTS: ClientRecord[] = [
     openRate: '71%',
   },
 ];
+
+// ponytail: in-memory store so a send shows up on Home and Clients until reload; a real app would persist it.
+let records: ClientRecord[] = CLIENTS;
+
+export function getClients() {
+  return records;
+}
+
+export function recordSend(clientId: string, publicationTitle: string) {
+  records = records.map((item) =>
+    item.id === clientId
+      ? {
+          ...item,
+          lastPublication: publicationTitle,
+          lastActivity: 'Just now',
+          status: item.status === 'Needs follow-up' ? 'Active' : item.status,
+        }
+      : item,
+  );
+  return records;
+}

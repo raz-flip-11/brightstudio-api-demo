@@ -8,8 +8,20 @@
       "id": "8e6ee4b88c2945b989848a636e85e478"
     }
   ],
+  "vars": {
+    // The sample flipbooks every visitor sees. Add a hash here to show it in the demo.
+    "BASE_COLLECTIONS": "7p5wnu7wb1,zn84jcz4ot,1hmekhre47,tk9qu1b02v,1unatz6seo,uk9qu1b02v"
+  },
+  "ratelimits": [
+    {
+      // Uploads, template creates and updates per IP on the demo account.
+      "name": "WRITE_LIMITER",
+      "namespace_id": "1001",
+      "simple": { "limit": 10, "period": 60 }
+    }
+  ],
   "triggers": {
-    "crons": ["0 * * * *"]
+    "crons": ["*/15 * * * *"]
   },
   "assets": {
     "directory": "./dist",
